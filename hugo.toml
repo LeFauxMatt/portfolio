@@ -1,0 +1,23 @@
+# Matthew Lucas's portfolio. Hugo builds it from content/ with layouts/ (no theme, no client framework).
+# relativeURLs keeps every link relative, so the same build works under the private preview's subfolder and, later,
+# at a domain's root. The build's address is never written here: it goes on the command line (README.md).
+baseURL = "/"
+relativeURLs = true
+locale = "en"
+title = "Matthew Lucas"
+disableKinds = ["section", "taxonomy", "term", "RSS", "sitemap", "robotsTXT", "404"]
+enableRobotsTXT = false
+
+[params]
+  description = "Matthew Lucas builds systems where AI agents do real work and a person stays in charge."
+  github = "https://github.com/LeFauxMatt"
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+# A fenced block is a plain <pre>, styled by site.css in both themes; Hugo's highlighter would inline fixed colours.
+[markup.highlight]
+  codeFences = false
+
+[minify]
+  minifyOutput = true

@@ -1,0 +1,16 @@
+{{ define "main" }}
+<h1>{{ .Params.headline }}</h1>
+<p class="lead">{{ .Params.lead }}</p>
+{{ with .Params.note }}<div class="note">{{ . }}</div>{{ end }}
+
+{{ $work := where site.RegularPages "Section" "work" }}
+<h2>Case study</h2>
+<div class="cards">
+{{ range where $work "Params.kind" "case-study" }}{{ partial "card.html" . }}{{ end }}
+</div>
+
+<h2>Projects</h2>
+<div class="cards">
+{{ range (where $work "Params.kind" "project").ByWeight }}{{ partial "card.html" . }}{{ end }}
+</div>
+{{ end }}

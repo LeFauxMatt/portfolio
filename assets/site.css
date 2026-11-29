@@ -1,0 +1,40 @@
+/* The approved mock's design (matt/Consultant prototype/portfolio-site.html, tag portfolio-design-v2), light and dark. */
+:root{--bg:#fbfaf7;--ink:#1b1b19;--mute:#6a6860;--line:#e2dfd6;--card:#fff;--acc:#1f5f4a;--tag:#eef3ef}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#131412;--ink:#ecebe6;--mute:#9a988f;--line:#2b2c28;--card:#1a1b18;--acc:#7fcfb0;--tag:#1f2823}}
+:root[data-theme=dark]{--bg:#131412;--ink:#ecebe6;--mute:#9a988f;--line:#2b2c28;--card:#1a1b18;--acc:#7fcfb0;--tag:#1f2823}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Charter,"Iowan Old Style",Georgia,serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font:15px/1 system-ui,sans-serif}
+header.top a{color:var(--ink);text-decoration:none;margin-left:18px;display:inline-block;padding:4px 0;line-height:16px}
+header.top .me{font-weight:600;margin:0}
+button.theme{font:13px system-ui;background:none;border:1px solid var(--line);color:var(--mute);border-radius:6px;padding:5px 9px;margin-left:18px;cursor:pointer}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.15;margin:48px 0 14px;letter-spacing:-.01em}
+h2{font:600 13px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:52px 0 16px}
+h3,.body h2{font-family:inherit;font-size:22px;font-weight:bold;line-height:1.3;letter-spacing:normal;text-transform:none;color:var(--ink);margin:36px 0 8px}
+.body h3{font-size:18px}
+p.lead{font-size:20px;color:var(--mute);margin:0 0 8px;max-width:34em}
+a{color:var(--acc)}
+.cards{display:grid;gap:14px}
+a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;text-decoration:none;color:var(--ink)}
+a.card:hover{border-color:var(--acc)}
+.card b{font-size:19px}
+.card p{margin:4px 0 10px;color:var(--mute);font-size:16px}
+.tags span,.state{display:inline-block;font:12px/1 system-ui,sans-serif;background:var(--tag);color:var(--acc);border-radius:20px;padding:5px 9px;margin:0 6px 4px 0}
+.state{background:none;border:1px solid var(--line);color:var(--mute)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0}
+.facts div{border-top:2px solid var(--ink);padding-top:8px;font:14px/1.35 system-ui,sans-serif;color:var(--mute)}
+.facts b{display:block;font:600 26px/1.1 system-ui,sans-serif;color:var(--ink)}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,monospace}
+blockquote{margin:18px 0;padding-left:16px;border-left:3px solid var(--acc);color:var(--mute)}
+footer{margin:70px 0 40px;padding-top:18px;border-top:1px solid var(--line);font:14px system-ui,sans-serif;color:var(--mute)}
+footer a{color:var(--mute)}
+.note{font:13px system-ui,sans-serif;background:var(--tag);color:var(--acc);padding:8px 12px;border-radius:8px;margin-top:16px}
+.back{margin-top:36px;font:14px system-ui,sans-serif}
+/* Mock 2 (matt/Consultant prototype/portfolio-site.html, tag portfolio-design-v2): tables and inline code. */
+table{width:100%;border-collapse:collapse;margin:22px 0;font:15px/1.45 system-ui,sans-serif}
+th{font:600 12px/1.3 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-align:left;vertical-align:bottom;padding:0 14px 8px 0;border-bottom:2px solid var(--ink)}
+td{vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+th:last-child,td:last-child{padding-right:0}
+code{font:.85em ui-monospace,Menlo,monospace;background:var(--tag);border-radius:4px;padding:1px 5px}
+pre code{font:inherit;background:none;padding:0}

@@ -1,0 +1,9 @@
+{
+  "name": "portfolio-checks",
+  "private": true,
+  "description": "Tools CI runs against the built site. Exact versions only; package-lock.json pins the rest.",
+  "devDependencies": {
+    "lighthouse": "13.6.0",
+    "playwright": "1.65.0"
+  }
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+{{/* The theme a visitor picked, set before the first paint so a dark choice never flashes light. */}}
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+{{ with resources.Get "site.css" | minify }}<style>{{ .Content | safeCSS }}</style>{{ end }}
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="me" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+  <nav aria-label="Site"><a href="{{ "/" | relURL }}">Work</a><a href="{{ "/about/" | relURL }}">About</a><a href="{{ site.Params.github }}">GitHub</a><button class="theme" id="theme" type="button">Light / dark</button></nav>
+</header>
+<main>
+{{ block "main" . }}{{ end }}
+</main>
+{{ partial "footer.html" . }}
+</div>
+<script>
+document.getElementById('theme').onclick=function(){var r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches,n=d?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}};
+</script>
+</body>
+</html>

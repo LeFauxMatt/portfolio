@@ -1,0 +1,55 @@
+# Every push and pull request: scan for secrets, check for house words, build the site, then score its home page with
+# Lighthouse (performance and accessibility, 95 or more each). A failure here leaves
+# the commit red, and the preview's deployer copies only a commit whose checks all passed.
+# The house-words list is not in this repo: the job fetches it with the read-only token in the Actions secret
+# CI_TOKEN, from the private repo and path in the variables HOUSE_WORDS_REPO and HOUSE_WORDS_PATH, and never prints it.
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: docker
+    steps:
+      - uses: https://data.forgejo.org/actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: secret scan
+        # gitleaks over the whole history, so a secret added and removed in one branch still fails it.
+        run: |
+          curl -fsSL https://github.com/gitleaks/gitleaks/releases/download/v8.28.0/gitleaks_8.28.0_linux_x64.tar.gz | tar -xz -C /usr/local/bin gitleaks
+          gitleaks git --redact --no-banner --exit-code 1 .
+      - name: house words
+        env:
+          CI_TOKEN: ${{ secrets.CI_TOKEN }}
+          HOUSE_WORDS_REPO: ${{ vars.HOUSE_WORDS_REPO }}
+          HOUSE_WORDS_PATH: ${{ vars.HOUSE_WORDS_PATH }}
+        run: python3 scripts/house-words.py
+      - name: build
+        run: |
+          # the runner image is Debian, whose Python refuses a plain --user install (PEP 668); the container is thrown away
+          python3 -m pip install --quiet --user --break-system-packages uv
+          ~/.local/bin/uvx --from hugo==0.169.0 hugo --destination public
+          test -f public/index.html
+      - uses: https://data.forgejo.org/actions/setup-node@v4
+        with:
+          # Lighthouse 13 needs node 22.19 or newer
+          node-version: 24
+      - name: lighthouse
+        # Lighthouse and Playwright come at the exact versions in package-lock.json; Playwright supplies the Chromium
+        # build it pins, with the system libraries it needs. The built home page is served from public/ on this
+        # runner, and the job fails when performance or accessibility scores under 95 (scripts/lighthouse-scores.py).
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8080 --bind 127.0.0.1 --directory public > /dev/null 2>&1 &
+          for _ in $(seq 1 20); do curl -fs -o /dev/null http://127.0.0.1:8080/ && break; sleep 0.5; done
+          curl -fsS -o /dev/null http://127.0.0.1:8080/  # fails the step when the server never came up
+          CHROME_PATH="$(node -e 'console.log(require("playwright").chromium.executablePath())')" \
+            npx lighthouse http://127.0.0.1:8080/ --only-categories=performance,accessibility \
+            --output=json --output-path=lighthouse-home.json --quiet \
+            --chrome-flags="--headless=new --no-sandbox"
+          python3 scripts/lighthouse-scores.py lighthouse-home.json

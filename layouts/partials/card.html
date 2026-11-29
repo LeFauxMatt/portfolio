@@ -1,0 +1,1 @@
+<a class="card" href="{{ .RelPermalink }}"><b>{{ .Title }}</b><p>{{ .Params.summary }}</p>{{ with .Params.tags }}<div class="tags">{{ range . }}<span>{{ . }}</span>{{ end }}</div>{{ end }}{{ with .Params.state }}<span class="state">{{ . }}</span>{{ end }}</a>

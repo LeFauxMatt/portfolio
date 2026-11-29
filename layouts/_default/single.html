@@ -1,0 +1,9 @@
+{{ define "main" }}
+{{ if eq .Section "work" }}<p class="back"><a href="{{ "/" | relURL }}">← All work</a></p>{{ end }}
+<h1>{{ .Title }}</h1>
+{{ with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+{{ with .Params.state }}<span class="state">{{ . }}</span>{{ end }}
+{{ with .Params.facts }}<div class="facts">{{ range . }}<div><b>{{ .value }}</b>{{ .label }}</div>{{ end }}</div>{{ end }}
+{{ with .Params.note }}<div class="note">{{ . }}</div>{{ end }}
+<div class="body">{{ .Content }}</div>
+{{ end }}
